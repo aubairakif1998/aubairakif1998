@@ -1,181 +1,66 @@
-# Hi 👋, I'm Aubair Akif
+# Aubair Akif
 
-### Full-Stack Software Engineer | SaaS Architect | AI & Enterprise Solutions Developer
+**Full-stack engineer. I build multi-tenant SaaS and the integration systems companies run their operations on.**
 
-I build scalable web, mobile, and enterprise software solutions that solve real business problems. With 4+ years of hands-on experience, I've delivered transportation management systems, ERP modules, AI-powered automation platforms, construction management solutions, and multi-tenant SaaS applications for clients across multiple industries.
+Six years of shipping software for logistics, public sector, construction, and product companies. The work I care about now is B2B document exchange: getting a trading partner's file in, proving it is valid, mapping it, and putting it where the business can use it.
 
----
-
-## 👨‍💻 About Me
-
-* Founder of a software consulting practice helping businesses digitize operations through custom software solutions
-* Currently building **AI-powered business automation platforms** and enterprise SaaS products
-* Exploring **Agentic AI, Multi-Agent Systems, RAG Architectures, and LLM Integrations**
-* Specialized in designing scalable architectures for startups, SMEs, and government organizations
-* Experienced in both web and mobile development using modern technologies
-* Strong focus on software architecture, system design, cloud infrastructure, and business process automation
-
-### Areas of Expertise
-
-* Enterprise Resource Planning (ERP)
-* Transportation Management Systems (TMS)
-* Human Resource Management Systems (HRMS)
-* Multi-Tenant SaaS Platforms
-* AI-Powered Automation
-* Construction & Real Estate Management Solutions
-* Mobile Application Development
-* Cloud-Native Applications
-
-📫 **Email:** [aubairakif98@gmail.com](mailto:aubairakif98@gmail.com)
+**Email:** [aubairakif98@gmail.com](mailto:aubairakif98@gmail.com)
 
 ---
 
-## 🛠️ Tech Stack
+## [DotLinQ](https://www.dotlinq.com)
 
-### Frontend
+I build [DotLinQ](https://www.dotlinq.com), a multi-tenant EDI platform for logistics, retail, and 3PLs. A customer configures trading partners, channels, mappings, and process flows. The platform receives, validates, transforms, and transmits X12 and EDIFACT on their behalf, and keeps an evidence trail of every exchange.
 
-* React.js
-* Next.js
-* TypeScript
-* JavaScript
-* Tailwind CSS
-* ShadCN UI
+The product is a control plane plus a pipeline of workers.
+
+- **Control plane.** Partnerships, partners, channels, mappings, schedules, and run history. PostgreSQL is split so identity, the shared product catalog, and each tenant's data stay apart. Entity Framework Core. REST for the portal, gRPC for the workers.
+- **Pipeline.** Load, validate, transform, convert, pack, import, export, transmit. Workers are stateless. Azure Service Bus carries the work. File bytes stay in object storage. The bus carries keys.
+- **Partner edge.** AS2 with signing, encryption, and MDNs. SFTP with pinned host keys. REST. Inbound files can be routed by XPath into a tenant's folders before a flow picks them up.
+- **EDI.** X12 sets used in freight and commerce (204, 210, 214, 810, 850, 855, 856, 997, and others), plus EDIFACT. Structural validation against the transaction-set rules, then partner-specific policy.
+- **Studios.** A mapping canvas and a process-flow designer in the customer portal, plus transaction, acknowledgement, and file-exchange monitoring. React 19, TypeScript, Vite, TanStack Query, AG Grid, React Flow, Zod.
+- **Platform.** Microsoft Entra External ID for sign-in. Azure Container Apps, PostgreSQL Flexible Server, Service Bus, Blob Storage, Key Vault, and managed identity. Infrastructure in Bicep. Images built once and promoted from staging to production through GitHub Actions. OpenTelemetry on the services.
+
+---
+
+## Stack
+
+### Integration
+
+X12 · EDIFACT · AS2 · SFTP · REST adapters · Mapping and business rules · Functional acknowledgements
 
 ### Backend
 
-* Node.js
-* Express.js
-* NestJS
-* ASP.NET Core
-* REST APIs
-* Microservices
+.NET 9 · ASP.NET Core · Entity Framework Core · MediatR · gRPC · YARP · PostgreSQL · Node.js · NestJS
 
-### Mobile
+### Frontend
 
-* Flutter
-* Firebase
+React · TypeScript · Vite · Next.js · TanStack Query · React Flow · AG Grid · Zod · React Hook Form · Tailwind CSS · Radix UI
 
-### Databases
+### Cloud
 
-* PostgreSQL
-* MongoDB
-* SQL Server
-* Cosmos DB
+Azure Container Apps · Bicep · Entra External ID · Key Vault · Blob Storage · Service Bus · Docker · GitHub Actions · OpenTelemetry
 
-### Cloud & DevOps
+### Also
 
-* Azure
-* AWS
-* Google Cloud Platform
-* Docker
-* Vercel
-* Azure DevOps
-* GitHub Actions
-
-### AI & Automation
-
-* OpenAI APIs
-* Agentic AI Systems
-* Retrieval-Augmented Generation (RAG)
-* Workflow Automation
-* AI Content Generation
+Flutter · Firebase · MongoDB · SQL Server · OpenAI APIs
 
 ---
 
-## 🚀 Featured Projects
+## Earlier products
 
-### Transportation Management System (TMS)
+**Transportation management.** Shipments, carriers, loads, audit history, and documents. Next.js, TypeScript, MongoDB, Azure.
 
-Enterprise logistics platform for managing shipments, carriers, customers, standalone loads, audit history, comments, and document management.
+**ERP and HRMS.** Employees, attendance, leave, approvals, and digital file movement. .NET, PostgreSQL, React, Azure.
 
-**Tech:** Next.js, TypeScript, MongoDB, Azure
+**Construction and real estate.** Plots, unit allocation, payment plans, bookings, and project inventory. A kiln system for production, dispatch, balances, and reporting. React, Next.js, PostgreSQL.
 
----
+**Fence estimation.** Map-based takeoff: corner posts, measurements, materials. Flutter, Firebase, GIS.
 
-### 🏛 ERP & HRMS Solutions
+**Community platform.** Rooms, feeds, chat, notifications, profiles. Flutter, Firebase.
 
-Designed modules for employee management, attendance tracking, leave management, workflows, digital file movement, approvals, and organizational administration.
-
-**Tech:** .NET, PostgreSQL, React, Azure
+**Auto Poster.** Content generation, scheduling, and publishing. Next.js, OpenAI, PostgreSQL.
 
 ---
 
-### 🤖 Auto Poster AI
-
-AI-powered social media automation platform enabling content generation, scheduling, and automated publishing workflows.
-
-**Tech:** Next.js, OpenAI, PostgreSQL
-
----
-
-### 🏗 Construction & Real Estate Management Platform
-
-Developed solutions for plot management, unit allocation, payment plans, inventory tracking, customer bookings, and project lifecycle management.
-
-**Tech:** React, Next.js, PostgreSQL
-
----
-
-### 🧱 Brick Kiln Management System
-
-Production planning, order management, dispatch tracking, customer balances, inventory monitoring, and financial reporting.
-
-**Tech:** Next.js, PostgreSQL
-
----
-
-### 📐 Fence Estimation Application
-
-Interactive map-based estimation platform featuring intelligent corner-post detection, measurements, material calculations, and project estimation.
-
-**Tech:** Flutter, Firebase, GIS APIs
-
----
-
-### 🏘 Ripple Inc Community Platform
-
-Community engagement platform featuring authentication, rooms, feeds, chat systems, notifications, geolocation services, and user profiling.
-
-**Tech:** Flutter, Firebase
-
----
-
-## 💼 Professional Experience
-
-* Delivered multiple enterprise-grade solutions for logistics, construction, manufacturing, and public-sector organizations.
-* Built scalable multi-tenant SaaS platforms supporting thousands of users.
-* Designed cloud architectures using Azure, AWS, and GCP.
-* Implemented CI/CD pipelines, containerized deployments, and microservice-based systems.
-* Led full software development lifecycle from requirements gathering to deployment and maintenance.
-
----
-
-## 📈 What I Build
-
-✅ Enterprise Applications
-
-✅ SaaS Products
-
-✅ AI-Powered Business Solutions
-
-✅ Mobile Applications
-
-✅ ERP & HRMS Platforms
-
-✅ Logistics & Supply Chain Systems
-
-✅ Construction & Real Estate Solutions
-
-✅ Cloud-Native Architectures
-
----
-
-### 📊 GitHub Stats
-
-<p align="center">
-Building products, solving business problems, and turning ideas into scalable software.
-</p>
-
----
-
-> "Technology should simplify business, not complicate it."
+> Technology should simplify business, not complicate it.
